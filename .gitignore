@@ -25,3 +25,6 @@ dist-ssr
 
 # local env files (Supabase keys)
 .env
+
+# copied from node_modules by scripts/copy-maplibre-worker.mjs
+public/maplibre-gl-worker.mjs

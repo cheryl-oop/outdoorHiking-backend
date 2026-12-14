@@ -1,0 +1,305 @@
+/* Map page. Every class starts with "zm-" (zone map) so nothing here touches
+   the rest of the dashboard; colours come from the variables in App.css. */
+
+.map-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.zm-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.zm-sidebar {
+  width: 380px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-right: 1px solid var(--border);
+}
+.zm-panel {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  font-size: 0.9rem;
+}
+.zm-panel h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--black);
+}
+.zm-panel p {
+  margin: 0;
+}
+.zm-map-area {
+  flex: 1;
+  position: relative;
+}
+.map-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 760px) {
+  .zm-layout {
+    flex-direction: column-reverse;
+  }
+  .zm-sidebar {
+    width: 100%;
+    height: 50vh;
+    border-right: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* Tabs */
+.zm-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+.zm-tab {
+  flex: 1;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 12px 4px;
+  color: var(--muted);
+}
+.zm-tab.active {
+  color: var(--black);
+  border-bottom-color: var(--green);
+  font-weight: 600;
+}
+
+/* Building blocks */
+.zm-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.zm-stack.zm-tight {
+  gap: 6px;
+}
+.zm-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.zm-between {
+  justify-content: space-between;
+}
+.zm-wrap {
+  flex-wrap: wrap;
+}
+.zm-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+}
+.zm-muted {
+  color: var(--muted);
+}
+.zm-small {
+  font-size: 0.85rem;
+}
+.zm-hint {
+  background: #eef2fb;
+  border: 1px solid #cdd8f3;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.zm-badge {
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--green);
+  color: white;
+  font-size: 0.75rem;
+}
+
+/* Form controls */
+.zm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 500;
+}
+.zm-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.zm-panel input:not([type="range"]):not([type="checkbox"]):not([type="color"]) {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 6px;
+}
+.zm-panel input[type="range"] {
+  flex: 1;
+}
+.zm-panel input.zm-narrow {
+  width: 80px;
+  flex-shrink: 0;
+}
+.zm-panel button {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+  color: var(--black);
+}
+.zm-panel button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.zm-panel button.zm-primary {
+  background: var(--black);
+  border-color: var(--black);
+  color: white;
+}
+.zm-panel button.zm-danger {
+  color: var(--red);
+  border-color: #f3c2c2;
+}
+.zm-panel .zm-link,
+.zm-panel button.zm-link {
+  border: 0;
+  background: none;
+  padding: 2px 4px;
+  color: var(--green);
+  text-decoration: none;
+}
+.zm-panel .zm-link:hover {
+  text-decoration: underline;
+}
+.zm-panel .zm-danger-text {
+  color: var(--red);
+}
+
+/* Zone list: drag to reorder, hover */
+.zm-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zm-zone-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.zm-zone-row.dragging {
+  opacity: 0.4;
+}
+.zm-panel .zm-list-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 12px;
+}
+.zm-zone-row.hovered .zm-list-item {
+  border-color: var(--green);
+  background: #f5f8ff;
+}
+.zm-list-title {
+  font-weight: 600;
+}
+.zm-drag-handle {
+  cursor: grab;
+  color: var(--muted);
+  font-size: 18px;
+  user-select: none;
+}
+.zm-priority {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 22px;
+  text-align: right;
+}
+.zm-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Colour picker */
+.zm-panel button.zm-swatch {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--border);
+}
+.zm-panel button.zm-swatch.selected {
+  box-shadow: 0 0 0 2px var(--black);
+}
+.zm-color-input {
+  width: 34px;
+  height: 30px;
+  padding: 0 2px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+}
+
+/* Map image */
+.zm-thumb {
+  max-width: 100%;
+  max-height: 120px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #eee;
+}
+.zm-panel table.zm-coords {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.zm-coords th,
+.zm-coords td {
+  padding: 2px;
+  border: 0;
+}
+.zm-coords th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Map markers (rendered by MapLibre inside the map) */
+.drag-marker {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+  cursor: grab;
+}
+.drag-marker.vertex {
+  background: #16a34a;
+}
+.drag-marker.landmark {
+  width: 18px;
+  height: 18px;
+  background: #dc2626;
+}
+.drag-marker.corner {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: #7c3aed;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+}

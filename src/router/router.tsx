@@ -6,6 +6,7 @@ import { EditSoundwork } from "../pages/EditSoundwork.tsx";
 import { AddSoundwork } from "../pages/AddSoundwork.tsx";
 import { EditTrack } from "../pages/EditTrack.tsx";
 import { AddTrack } from "../pages/AddTrack.tsx";
+import { MapPage } from "../pages/MapPage.tsx";
 
 async function requireLogin() {
   const { data } = await supabase.auth.getSession();
@@ -28,6 +29,7 @@ export const router = createBrowserRouter(
     },
     { path: "/tracks/new", element: <AddTrack />, loader: requireLogin },
     { path: "/tracks/:id/edit", element: <EditTrack />, loader: requireLogin },
+    { path: "/map", element: <MapPage />, loader: requireLogin },
   ],
   {
     basename: import.meta.env.BASE_URL,
