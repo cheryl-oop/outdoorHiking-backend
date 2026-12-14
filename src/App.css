@@ -231,3 +231,20 @@ th {
 th {
   font-weight: bold;
 }
+
+/* ---------- header navigation ---------- */
+.header-nav {
+  display: flex;
+  gap: 1rem;
+}
+.header-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+}
+.header-nav a.active {
+  color: var(--black);
+  border-bottom-color: var(--green);
+}

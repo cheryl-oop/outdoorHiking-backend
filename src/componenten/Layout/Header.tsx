@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 import { supabase } from "../../supabaseClient";
 
 export const Header = () => {
@@ -11,6 +11,12 @@ export const Header = () => {
   return (
     <header>
       <h1>Dashboard Park Den Brandt</h1>
+      <nav className="header-nav">
+        <NavLink to="/" end>
+          Dashboard
+        </NavLink>
+        <NavLink to="/map">Map</NavLink>
+      </nav>
       <Link className="logout" to="/login" onClick={logout}>
         Log out
       </Link>

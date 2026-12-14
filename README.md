@@ -38,6 +38,11 @@ It is a React + Vite single-page app that talks directly to **Supabase** (databa
   - Pick soundworks for the track, **put them in order** with ↑ / ↓, or remove them. The form shows the total audio length.
   - The dashboard shows how many soundworks each track has.
   - **Delete** a track after a confirmation.
+- **Map** (`/map`, link in the header). Needs the SQL in [`supabase/`](supabase/README.md) first.
+  - **Zones**: every soundwork in priority order. Click one (in the list or on the map) to **draw its zone**: click the corners on the map, then **Finish shape**. Drag corners or the red **landmark** (the soundwork's lat/lng) to adjust. You can also set the zone **colour** and the **radius** (dashed circle). The radius may reach outside the zone.
+  - **Priority**: drag soundworks by the ⠿ handle. When the radii of two soundworks overlap, the one higher in the list plays in the app.
+  - Zones **can't overlap**: the database refuses it and the page shows which zone is in the way. Shared edges are fine.
+  - **Map image**: upload the illustrated park map (PNG, JPG or WebP, max 20 MB), drag its **TL / TR / BR / BL** corners onto matching real-world points (or type the coordinates), set the opacity and make it **active**. The app shows the active image under the zones.
 
 ## Tech stack
 
@@ -53,6 +58,7 @@ Versions come from `package.json`.
 | Language | TypeScript | ~6.0.3 |
 | Linting | ESLint (`eslint`) | ^10.14.0 |
 | Linting | `typescript-eslint` | ^8.72.1 |
+| Map | MapLibre GL JS (`maplibre-gl`) | ^6.20.0 |
 
 ## Project structure
 
@@ -64,19 +70,25 @@ outdoorHiking-backend/
 │   ├── api/                     # all Supabase calls
 │   │   ├── soundworks.ts        # get / add / update / delete soundworks
 │   │   ├── tracks.ts            # get / add / update / delete tracks + their soundworks
-│   │   └── storage.ts           # mp3 validation, duration, upload / delete in bucket "audio"
+│   │   ├── storage.ts           # mp3 validation, duration, upload / delete in bucket "audio"
+│   │   ├── zones.ts             # zone fields of soundworks, save zone, reorder priority
+│   │   └── overlays.ts          # map images: upload to bucket "maps", corners, activate, delete
 │   ├── componenten/             # reusable components
 │   │   ├── Forms/               # SoundworkForm, TrackForm
-│   │   ├── Layout/              # Header (title + log out)
+│   │   ├── Layout/              # Header (title, Dashboard/Map links, log out)
+│   │   ├── Map/                 # ZonesPanel, ZoneEditor, OverlaysPanel, MapPage.css
 │   │   ├── Soundwork/           # SoundworksTable
 │   │   └── Track/               # TracksTable
-│   ├── pages/                   # Login, Homepage, AddSoundwork, EditSoundwork, AddTrack, EditTrack
+│   ├── map/                     # reusable MapLibre building blocks (see "Map code" below)
+│   ├── pages/                   # Login, Homepage, MapPage, AddSoundwork, EditSoundwork, AddTrack, EditTrack
 │   ├── router/router.tsx        # routes + login check (requireLogin)
 │   ├── styles/                  # page styles
-│   ├── types/                   # Soundwork and Track types
+│   ├── types/                   # Soundwork, Track, Zone and MapOverlay types
 │   ├── supabaseClient.ts        # Supabase client (reads the .env values)
 │   ├── App.tsx
 │   └── main.tsx
+├── scripts/copy-maplibre-worker.mjs  # runs before dev/build (see "Map code")
+├── supabase/                    # SQL to run in the Supabase dashboard
 ├── index.html
 ├── vite.config.ts               # base: "/outdoorHiking-backend/"
 └── package.json
@@ -102,6 +114,11 @@ The tables below come from `src/types` and `src/api`. The database itself is man
 | `description` | string \| null | Optional |
 | `image_url` | string \| null | Not editable in the admin yet (an existing value is kept) |
 | `created_at` | string (timestamp) | Set by Supabase |
+| `area` | GeoJSON Polygon \| null | The zone drawn on the Map page; `null` = no zone yet. Zones can't overlap (trigger `soundworks_check_area`) |
+| `color` | string `#rrggbb` | Zone colour (default `#3b82f6`) |
+| `priority` | number | 1 = highest. New soundworks go to the bottom. Change it with `reorder_soundworks(ids)` |
+
+`lat`/`lng` is the **landmark**: the music is loudest there and can be heard within `radius_m`.
 
 ### `tracks`
 
@@ -124,6 +141,22 @@ The tables below come from `src/types` and `src/api`. The database itself is man
 | `position` | number | Order in the track, starting at 1 |
 
 When a track is saved, its rows in `track_soundworks` are deleted and inserted again in the new order. When a track is deleted, its rows are removed by `ON DELETE CASCADE`.
+
+### `map_overlays`
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `id` | string (uuid) | Set by Supabase |
+| `name` | string | |
+| `image_url` | string | Public URL in the `maps` bucket |
+| `coordinates` | `[lng, lat]` × 4 | Top-left, top-right, bottom-right, bottom-left |
+| `opacity` | number 0–1 | |
+| `is_active` | boolean | At most one is active. Switch with `activate_map_overlay(id)` |
+| `created_at` | string (timestamp) | Set by Supabase |
+
+### Storage bucket `maps`
+
+PNG, JPG or WebP, max 20 MB, random file names. The file is deleted with its map image.
 
 ### Storage bucket `audio`
 
@@ -196,6 +229,25 @@ The site is deployed to **GitHub Pages** by GitHub Actions (`.github/workflows/m
 
 Because pushing to `main` deploys straight away, work on a feature branch and merge through a Pull Request.
 
+## Map code
+
+`src/map/` holds small, reusable MapLibre building blocks:
+
+| File | What's in it |
+| --- | --- |
+| `config.ts` | Base style (OpenFreeMap Liberty, same as the app) and start position (Park Den Brandt) |
+| `MapContext.tsx` | `MapProvider`, `MapCanvas` (the map element) and `useMap()` (the loaded map, or null) |
+| `hooks.ts` | `useGeoJsonLayers(sourceId, data, layers)`, `useImageOverlay(id, image)`, `useMapClick(handler)`, `useLayerHover(layerId, onHover)`, `useDraggableMarkers(points, onDrag, options)` |
+| `zoneLayers.ts` | Colours, `zoneFeatures()` (area + radius circle + landmark as GeoJSON) and `zoneLayerSpecs()` |
+| `layers.tsx` | `ZonesLayer` (all soundworks on the map) and `OverlayImage` |
+| `geo.ts` | Geometry without libraries: `destination`, `circleRing`, `pointInRing`, `clipLineToRing`, `bounds`, `cornersInView`, GeoJSON builders |
+
+Coordinates are always `[lng, lat]`.
+
+**Worker file:** MapLibre v6 loads its web worker from next to its own file, which Vite moves. `scripts/copy-maplibre-worker.mjs` copies it into `public/` before `npm run dev` and `npm run build` (`predev` / `prebuild`), and `MapContext.tsx` points MapLibre to it. The copy is git-ignored.
+
+**First load in dev:** React `StrictMode` mounts the map twice in development, so the very first map load can take a few seconds. Production builds aren't affected.
+
 ## How it connects to the app
 
 ```text
@@ -204,8 +256,9 @@ Because pushing to `main` deploys straight away, work on a feature branch and me
   login (Supabase Auth)   ───────►   Auth
   add / edit / delete     ───────►   tables: soundworks,   ◄──────  reads soundworks
   soundworks and tracks              tracks,                        (id, title, sound_number,
-  upload mp3              ───────►   track_soundworks               lat, lng, radius_m, audio_url)
-                                     Storage bucket "audio" ◄──────  streams the mp3 files
+  upload mp3              ───────►   track_soundworks               lat, lng, radius_m, audio_url,
+  zones, priority, map image ─────►  map_overlays          ◄──────   area, color, priority)
+                                     Storage "audio", "maps" ◄────  streams mp3s, loads the map image
 ```
 
 - Both projects use the **same Supabase project**.
@@ -223,6 +276,9 @@ Because pushing to `main` deploys straight away, work on a feature branch and me
 | "Only .mp3 files are allowed." / "File is too large (max 20 MB)." | Upload a real mp3 file under 20 MB. |
 | "Could not read the audio file." | The mp3 is damaged or the browser can't read it. Export it again. |
 | 404 after refreshing a page on GitHub Pages | GitHub Pages doesn't know the app's routes. Go back to the main URL `/outdoorHiking-backend/` and navigate from there. |
+| Map page: "column soundworks.area does not exist" / "relation map_overlays does not exist" | The SQL in `supabase/migrations/` hasn't been run yet. See [`supabase/README.md`](supabase/README.md). |
+| Map page: "Zone overlaps the zone of …" | Zones may touch but not overlap. Move the corners away from the other zone. |
+| Map stays grey | Check the browser console. The worker file is copied by `npm run dev`/`build`; if you start Vite another way, run `node scripts/copy-maplibre-worker.mjs` first. |
 | Deployed site can't connect to Supabase | Check the repository secrets `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY`, then run the workflow again. |
 
 ## Team and credits
