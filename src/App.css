@@ -77,6 +77,14 @@ header h1 {
   border-radius: 0.4rem;
   font-weight: 400;
   font-size: 1rem;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.logout:hover {
+  background-color: #cf3e30;
+  box-shadow: 0 3px 8px rgba(231, 74, 59, 0.4);
 }
 
 /* ---------- card ---------- */
@@ -143,6 +151,26 @@ th {
   text-decoration: none;
   cursor: pointer;
   margin-right: 0.8rem;
+  transition:
+    filter 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.btn:hover:not(:disabled) {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+  filter: brightness(0.85);
+  box-shadow: none;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 .btn-blue {
   background: var(--black);
@@ -160,6 +188,12 @@ th {
   background: white;
   color: var(--muted);
   border: 1px solid var(--border);
+}
+.btn-light:hover:not(:disabled) {
+  background: var(--card-header);
+  border-color: #c9cde0;
+  color: var(--black);
+  filter: none;
 }
 
 /* ---------- login ---------- */
@@ -192,6 +226,17 @@ th {
   background: var(--black);
   border: 0;
   border-radius: 10px;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.login button:hover:not(:disabled) {
+  background: #333;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+.login button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* ---------- forms ---------- */
@@ -223,6 +268,10 @@ th {
   background: var(--black);
   border: 0;
   border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+.soundwork-form button[type="submit"]:hover:not(:disabled) {
+  background: #333;
 }
 
 /* ---------- track picker ---------- */

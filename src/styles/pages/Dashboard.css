@@ -152,6 +152,11 @@
   color: white;
 }
 
+.btn-dark:hover:not(:disabled) {
+  background: #333;
+  filter: none;
+}
+
 .track-card-bottom {
   display: flex;
   align-items: center;
@@ -178,7 +183,14 @@
   color: #222;
 }
 
+.see-all {
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+
 .see-all:hover {
+  color: #000;
   text-decoration: underline;
 }
 
