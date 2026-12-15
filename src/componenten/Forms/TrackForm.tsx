@@ -46,120 +46,165 @@ export const TrackForm = ({
   }
 
   return (
-    <div className="form-container">
-      <form
-        className="form"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          setSaving(true);
-          setError("");
-          try {
-            await onSubmit(
-              {
-                name,
-                description: description || null,
-                duration_min: Number(duration),
-                distance,
-                image_url: initial?.image_url ?? null,
-              },
-              selectedIds,
-            );
-          } catch (err) {
-            setError(
-              err instanceof Error ? err.message : "Something went wrong",
-            );
-            setSaving(false);
-          }
-        }}
-      >
-        <input
-          placeholder="Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-        />
-        <textarea
-          placeholder="Description (optional)"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-        <input
-          type="number"
-          placeholder="Duration (minutes)"
-          value={duration}
-          onChange={(e) => setDuration(e.target.value)}
-          required
-        />
-        <select
-          value={distance}
-          onChange={(e) => setDistance(e.target.value as Track["distance"])}
-        >
-          <option value="short">Short</option>
-          <option value="medium">Medium</option>
-          <option value="long">Long</option>
-        </select>
+    <form
+      className="track-form"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setSaving(true);
+        setError("");
+        try {
+          await onSubmit(
+            {
+              name,
+              description: description || null,
+              duration_min: Number(duration),
+              distance,
+              image_url: initial?.image_url ?? null,
+            },
+            selectedIds,
+          );
+        } catch (err) {
+          setError(
+            err instanceof Error ? err.message : "Something went wrong",
+          );
+          setSaving(false);
+        }
+      }}
+    >
+      <section className="track-form-section">
+        <h2>Track details</h2>
+        <div className="track-form-grid">
+          <label className="field field--wide">
+            <span>Name</span>
+            <input
+              placeholder="e.g. Park loop"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
+          </label>
+          <label className="field">
+            <span>Duration (minutes)</span>
+            <input
+              type="number"
+              min="0"
+              placeholder="e.g. 30"
+              value={duration}
+              onChange={(e) => setDuration(e.target.value)}
+              required
+            />
+          </label>
+          <label className="field">
+            <span>Distance</span>
+            <select
+              value={distance}
+              onChange={(e) => setDistance(e.target.value as Track["distance"])}
+            >
+              <option value="short">Short</option>
+              <option value="medium">Medium</option>
+              <option value="long">Long</option>
+            </select>
+          </label>
+          <label className="field field--wide">
+            <span>Description (optional)</span>
+            <textarea
+              placeholder="Short description of the track"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+          </label>
+        </div>
+      </section>
 
-        <h3>Soundworks in this track (in order)</h3>
-        {selectedIds.length === 0 && <p>None selected yet.</p>}
-        <ol className="picker-list">
-          {selectedIds.map((id, index) => (
-            <li key={id}>
-              <span>{byId.get(id)?.title ?? "Unknown soundwork"}</span>
-              <button
-                className="btn btn-green"
-                type="button"
-                onClick={() => move(index, -1)}
-                disabled={index === 0}
-              >
-                ↑
-              </button>
-              <button
-                className="btn btn-green"
-                type="button"
-                onClick={() => move(index, 1)}
-                disabled={index === selectedIds.length - 1}
-              >
-                ↓
-              </button>
-              <button
-                className="btn btn-red"
-                type="button"
-                onClick={() =>
-                  setSelectedIds((prev) => prev.filter((x) => x !== id))
-                }
-              >
-                Remove
-              </button>
-            </li>
-          ))}
-        </ol>
-        {selectedIds.length > 0 && (
-          <p>Total audio: {Math.round(totalAudioSeconds / 60)} min</p>
+      <section className="track-form-section">
+        <div className="track-form-section-head">
+          <h2>Soundworks in this track</h2>
+          <span className="track-count">{selectedIds.length} selected</span>
+        </div>
+        {selectedIds.length === 0 ? (
+          <p className="track-empty">
+            No soundworks selected yet. Add them from the list below.
+          </p>
+        ) : (
+          <ol className="track-picked">
+            {selectedIds.map((id, index) => (
+              <li key={id}>
+                <span className="track-picked-order">{index + 1}</span>
+                <span className="track-picked-title">
+                  {byId.get(id)?.title ?? "Unknown soundwork"}
+                </span>
+                <button
+                  className="btn btn-green"
+                  type="button"
+                  onClick={() => move(index, -1)}
+                  disabled={index === 0}
+                  aria-label="Move up"
+                >
+                  ↑
+                </button>
+                <button
+                  className="btn btn-green"
+                  type="button"
+                  onClick={() => move(index, 1)}
+                  disabled={index === selectedIds.length - 1}
+                  aria-label="Move down"
+                >
+                  ↓
+                </button>
+                <button
+                  className="btn btn-red"
+                  type="button"
+                  onClick={() =>
+                    setSelectedIds((prev) => prev.filter((x) => x !== id))
+                  }
+                >
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ol>
         )}
+        {selectedIds.length > 0 && (
+          <p className="track-total">
+            Total audio: {Math.round(totalAudioSeconds / 60)} min
+          </p>
+        )}
+      </section>
 
-        <h3>Available soundworks</h3>
-        {available.length === 0 && <p>No more soundworks to add.</p>}
-        <ul className="picker-list">
-          {available.map((s) => (
-            <li key={s.id}>
-              <p>{s.sound_number}</p>
-              <span>{s.title}</span>
-              <button
-                className="btn btn-blue"
-                type="button"
-                onClick={() => setSelectedIds((prev) => [...prev, s.id])}
-              >
-                Add
-              </button>
-            </li>
-          ))}
-        </ul>
+      <section className="track-form-section">
+        <div className="track-form-section-head">
+          <h2>Available soundworks</h2>
+          <span className="track-count">{available.length} available</span>
+        </div>
+        {available.length === 0 ? (
+          <p className="track-empty">All soundworks are in this track.</p>
+        ) : (
+          <ul className="track-available">
+            {available.map((s) => (
+              <li key={s.id}>
+                <span className="track-available-number">
+                  {s.sound_number}
+                </span>
+                <span className="track-available-title">{s.title}</span>
+                <button
+                  className="btn btn-blue"
+                  type="button"
+                  onClick={() => setSelectedIds((prev) => [...prev, s.id])}
+                >
+                  + Add
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
-        {error && <p className="error">{error}</p>}
+      {error && <p className="error">{error}</p>}
+      <div className="track-form-actions">
         <button className="btn btn-blue" type="submit" disabled={saving}>
           {saving ? "Saving..." : submitLabel}
         </button>
-      </form>
-    </div>
+      </div>
+    </form>
   );
 };

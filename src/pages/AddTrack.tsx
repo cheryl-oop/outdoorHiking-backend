@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { TrackForm } from "../componenten/Forms/TrackForm";
+import { BackButton } from "../componenten/Layout/BackButton";
 import { addTrack } from "../api/tracks";
 import { getSoundworks } from "../api/soundworks";
 import type { Soundwork } from "../types/Soundwork";
@@ -21,15 +22,20 @@ export const AddTrack = () => {
 
   return (
     <div className="form-page">
-      <h1>Add track</h1>
-      <TrackForm
-        allSoundworks={soundworks}
-        submitLabel="Add track"
-        onSubmit={async (values, soundworkIds) => {
-          await addTrack(values, soundworkIds);
-          navigate("/");
-        }}
-      />
+      <div className="form-page-inner">
+        <div className="form-page-head">
+          <BackButton />
+          <h1>Add track</h1>
+        </div>
+        <TrackForm
+          allSoundworks={soundworks}
+          submitLabel="Add track"
+          onSubmit={async (values, soundworkIds) => {
+            await addTrack(values, soundworkIds);
+            navigate("/");
+          }}
+        />
+      </div>
     </div>
   );
 };
