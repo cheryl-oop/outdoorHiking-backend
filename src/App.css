@@ -15,9 +15,17 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-weight: 400;
   background: var(--bg);
   color: var(--text);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
 }
 
 .dashboard {
@@ -47,9 +55,17 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  height: 72px;
   padding: 0.5rem 2rem;
   background: white;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #4a4a4a;
 }
 
 .logout {
@@ -59,7 +75,7 @@ header {
   color: #f1f2f7;
   padding: 0.5rem 1rem;
   border-radius: 0.4rem;
-  font-weight: bold;
+  font-weight: 400;
   font-size: 1rem;
 }
 
@@ -112,7 +128,7 @@ td {
   vertical-align: middle;
 }
 th {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* ---------- buttons ---------- */
@@ -123,7 +139,7 @@ th {
   border-radius: 0.4rem;
   color: white;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 400;
   text-decoration: none;
   cursor: pointer;
   margin-right: 0.8rem;
@@ -229,5 +245,5 @@ th {
 }
 
 th {
-  font-weight: bold;
+  font-weight: 600;
 }

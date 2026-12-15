@@ -1,0 +1,249 @@
+/* ---------- dashboard layout ---------- */
+.dashboard-layout {
+  display: flex;
+  height: calc(100vh - 72px);
+}
+
+.sidebar {
+  width: 420px;
+  flex-shrink: 0;
+  padding: 20px 24px 40px;
+  background: white;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sidebar-head h2 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.sidebar-head .btn {
+  margin-right: 0;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.sidebar-tracks {
+  margin-top: 36px;
+}
+
+/* ---------- soundwork cards ---------- */
+.sw-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sw-card {
+  padding: 14px 16px;
+  background: #f3f3f3;
+  border: 1px solid #b4b4b4;
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.sw-card:hover {
+  border-color: #777;
+}
+
+.sw-card:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}
+
+.sw-card.selected {
+  background: #f6e97a;
+  border-color: #e0cf52;
+}
+
+.sw-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sw-card-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sw-number {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.sw-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #111;
+  overflow-wrap: anywhere;
+}
+
+.sw-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.sw-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #222;
+  white-space: nowrap;
+}
+
+.sw-artist {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: #333;
+}
+
+.sw-distance {
+  text-transform: capitalize;
+}
+
+.sw-location {
+  margin: 10px 0 0;
+  font-size: 0.72rem;
+  color: #444;
+}
+
+.sw-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sw-actions .btn {
+  margin-right: 0;
+  padding: 4px 12px;
+  font-size: 0.72rem;
+  border-radius: 999px;
+}
+
+.btn-dark {
+  background: #111;
+  color: white;
+}
+
+.track-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.track-card-bottom .sw-location {
+  margin: 10px 0 0;
+}
+
+.track-card-bottom .sw-actions {
+  margin-top: 10px;
+}
+
+.see-all {
+  align-self: center;
+  margin-top: 2px;
+  padding: 6px 12px;
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #222;
+}
+
+.see-all:hover {
+  text-decoration: underline;
+}
+
+/* ---------- map ---------- */
+.map-pane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.map-root {
+  width: 100%;
+  height: 100%;
+}
+
+.leaflet-container {
+  font-family: inherit;
+}
+
+/* ---------- map pins ---------- */
+.soundwork-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.soundwork-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #111;
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.soundwork-pin.selected {
+  background: #f6e97a;
+  color: #111;
+  border: 4px solid #c7c7c7;
+  box-shadow:
+    0 0 0 4px rgba(0, 0, 0, 0.28),
+    0 2px 8px rgba(0, 0, 0, 0.45);
+  font-size: 19px;
+}
+
+@media (max-width: 800px) {
+  .dashboard-layout {
+    flex-direction: column;
+    height: auto;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    overflow-y: visible;
+  }
+  .map-pane {
+    height: 65vh;
+    flex: none;
+  }
+}
