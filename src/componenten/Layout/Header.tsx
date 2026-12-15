@@ -11,9 +11,17 @@ export const Header = () => {
   return (
     <header>
       <h1>Dashboard Park Den Brandt</h1>
-      <Link className="logout" to="/login" onClick={logout}>
-        Log out
-      </Link>
+      <div className="header-actions">
+        <Link className="btn btn-blue" to="/soundworks/add">
+          + Add soundwork
+        </Link>
+        <Link className="btn btn-blue" to="/tracks/new">
+          + Add track
+        </Link>
+        <Link className="logout" to="/login" onClick={logout}>
+          Log out
+        </Link>
+      </div>
     </header>
   );
 };

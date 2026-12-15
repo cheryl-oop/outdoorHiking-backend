@@ -69,9 +69,6 @@ export default function TracksList({
     <section className="sidebar-tracks">
       <div className="sidebar-head">
         <h2>Tracks</h2>
-        <Link className="btn btn-blue" to="/tracks/new">
-          + Add track
-        </Link>
       </div>
 
       {error && <p className="error">{error}</p>}

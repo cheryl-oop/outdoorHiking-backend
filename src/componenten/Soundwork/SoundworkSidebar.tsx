@@ -88,9 +88,6 @@ export const SoundworkSidebar = ({
     <aside className="sidebar">
       <div className="sidebar-head">
         <h2>Soundworks</h2>
-        <Link className="btn btn-blue" to="/soundworks/add">
-          + Add Soundwork
-        </Link>
       </div>
 
       {error && <p className="error">{error}</p>}
