@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, type DragEvent } from "react";
 import type { Soundwork } from "../../types/Soundwork";
 import type { Track } from "../../types/Track";
 import type { TrackInput } from "../../api/tracks";
+import { TrackMapPicker } from "../Track/TrackMapPicker";
 
 type Props = {
   initial?: TrackInput;
@@ -25,29 +26,55 @@ export const TrackForm = ({
     initial?.distance ?? "short",
   );
   const [selectedIds, setSelectedIds] = useState<string[]>(initialSoundworkIds);
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [overTarget, setOverTarget] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
   const byId = new Map(allSoundworks.map((s) => [s.id, s]));
-  const available = allSoundworks.filter((s) => !selectedIds.includes(s.id));
   const totalAudioSeconds = selectedIds.reduce(
     (sum, id) => sum + (byId.get(id)?.duration_s ?? 0),
     0,
   );
 
-  function move(index: number, direction: -1 | 1) {
-    const target = index + direction;
-    if (target < 0 || target >= selectedIds.length) return;
+  function toggleSoundwork(id: string) {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
+  }
+
+  function endDrag() {
+    setDragId(null);
+    setOverTarget(null);
+  }
+
+  function dropOnSelected(targetIndex: number | null) {
+    const id = dragId;
+    if (!id) return;
     setSelectedIds((prev) => {
-      const copy = [...prev];
-      [copy[index], copy[target]] = [copy[target], copy[index]];
-      return copy;
+      if (!prev.includes(id)) return prev;
+      const rest = prev.filter((x) => x !== id);
+      const to =
+        targetIndex === null ? rest.length : Math.min(targetIndex, rest.length);
+      return [...rest.slice(0, to), id, ...rest.slice(to)];
     });
+    endDrag();
+  }
+
+  function allowDrop(e: DragEvent<HTMLElement>) {
+    if (!dragId) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+  }
+
+  function leaveZone(e: DragEvent<HTMLElement>, target: string) {
+    if (e.currentTarget.contains(e.relatedTarget as Node)) return;
+    setOverTarget((prev) => (prev === target ? null : prev));
   }
 
   return (
     <form
-      className="track-form"
+      className="form-card"
       onSubmit={async (e) => {
         e.preventDefault();
         setSaving(true);
@@ -71,9 +98,118 @@ export const TrackForm = ({
         }
       }}
     >
-      <section className="track-form-section">
+      <section className="form-section">
+        <div className="track-map-wrap">
+          <TrackMapPicker
+            soundworks={allSoundworks}
+            selectedIds={selectedIds}
+            onToggle={toggleSoundwork}
+          />
+        </div>
+        <p className="form-hint">
+          Click a pin to add it to the track. Click more than one pin to see
+          the walking path.
+        </p>
+      </section>
+
+      <section className="form-section">
+        <div className="form-section-head">
+          <h2>Soundworks in this track</h2>
+          <span className="track-count">{selectedIds.length} selected</span>
+        </div>
+        <ol
+          className={`track-dropzone${
+            overTarget === "sel-list" ? " drag-over" : ""
+          }`}
+          onDragOver={(e) => {
+            allowDrop(e);
+            if (e.target === e.currentTarget) setOverTarget("sel-list");
+          }}
+          onDragLeave={(e) => leaveZone(e, "sel-list")}
+          onDrop={(e) => {
+            e.preventDefault();
+            dropOnSelected(null);
+          }}
+        >
+          {selectedIds.length === 0 ? (
+            <li className="track-drop-empty">
+              No soundworks yet. Click a pin on the map to add it.
+            </li>
+          ) : (
+            selectedIds.map((id, index) => {
+              const sw = byId.get(id);
+              const isFirst = index === 0;
+              const isLast = index === selectedIds.length - 1;
+              const classes = [
+                dragId === id ? "dragging" : "",
+                overTarget === `sel-${id}` && dragId !== id ? "drag-over" : "",
+              ]
+                .filter(Boolean)
+                .join(" ");
+              return (
+                <li
+                  key={id}
+                  className={classes || undefined}
+                  draggable
+                  onDragStart={(e) => {
+                    e.dataTransfer.effectAllowed = "move";
+                    e.dataTransfer.setData("text/plain", id);
+                    setDragId(id);
+                    setOverTarget(null);
+                  }}
+                  onDragEnd={endDrag}
+                  onDragOver={(e) => {
+                    allowDrop(e);
+                    e.stopPropagation();
+                    if (dragId !== id) setOverTarget(`sel-${id}`);
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropOnSelected(index);
+                  }}
+                >
+                  <span className="track-number">
+                    {sw?.sound_number ?? "?"}
+                  </span>
+                  <span className="track-item-title">
+                    {sw?.title ?? "Unknown soundwork"}
+                  </span>
+                  {isFirst && (
+                    <span className="track-end-tag track-start-tag">
+                      Start
+                    </span>
+                  )}
+                  {isLast && (
+                    <span className="track-end-tag track-finish-tag">
+                      End
+                    </span>
+                  )}
+                  <button
+                    className="btn btn-red"
+                    type="button"
+                    onClick={() => toggleSoundwork(id)}
+                  >
+                    Remove
+                  </button>
+                </li>
+              );
+            })
+          )}
+        </ol>
+        <p className="form-hint">
+          Drag to change the order. Click a yellow pin on the map to remove it.
+        </p>
+        {selectedIds.length > 0 && (
+          <p className="track-total">
+            Total audio: {Math.round(totalAudioSeconds / 60)} min
+          </p>
+        )}
+      </section>
+
+      <section className="form-section">
         <h2>Track details</h2>
-        <div className="track-form-grid">
+        <div className="form-grid">
           <label className="field field--wide">
             <span>Name</span>
             <input
@@ -116,91 +252,8 @@ export const TrackForm = ({
         </div>
       </section>
 
-      <section className="track-form-section">
-        <div className="track-form-section-head">
-          <h2>Soundworks in this track</h2>
-          <span className="track-count">{selectedIds.length} selected</span>
-        </div>
-        {selectedIds.length === 0 ? (
-          <p className="track-empty">
-            No soundworks selected yet. Add them from the list below.
-          </p>
-        ) : (
-          <ol className="track-picked">
-            {selectedIds.map((id, index) => (
-              <li key={id}>
-                <span className="track-picked-order">{index + 1}</span>
-                <span className="track-picked-title">
-                  {byId.get(id)?.title ?? "Unknown soundwork"}
-                </span>
-                <button
-                  className="btn btn-green"
-                  type="button"
-                  onClick={() => move(index, -1)}
-                  disabled={index === 0}
-                  aria-label="Move up"
-                >
-                  ↑
-                </button>
-                <button
-                  className="btn btn-green"
-                  type="button"
-                  onClick={() => move(index, 1)}
-                  disabled={index === selectedIds.length - 1}
-                  aria-label="Move down"
-                >
-                  ↓
-                </button>
-                <button
-                  className="btn btn-red"
-                  type="button"
-                  onClick={() =>
-                    setSelectedIds((prev) => prev.filter((x) => x !== id))
-                  }
-                >
-                  Remove
-                </button>
-              </li>
-            ))}
-          </ol>
-        )}
-        {selectedIds.length > 0 && (
-          <p className="track-total">
-            Total audio: {Math.round(totalAudioSeconds / 60)} min
-          </p>
-        )}
-      </section>
-
-      <section className="track-form-section">
-        <div className="track-form-section-head">
-          <h2>Available soundworks</h2>
-          <span className="track-count">{available.length} available</span>
-        </div>
-        {available.length === 0 ? (
-          <p className="track-empty">All soundworks are in this track.</p>
-        ) : (
-          <ul className="track-available">
-            {available.map((s) => (
-              <li key={s.id}>
-                <span className="track-available-number">
-                  {s.sound_number}
-                </span>
-                <span className="track-available-title">{s.title}</span>
-                <button
-                  className="btn btn-blue"
-                  type="button"
-                  onClick={() => setSelectedIds((prev) => [...prev, s.id])}
-                >
-                  + Add
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
       {error && <p className="error">{error}</p>}
-      <div className="track-form-actions">
+      <div className="form-actions">
         <button className="btn btn-blue" type="submit" disabled={saving}>
           {saving ? "Saving..." : submitLabel}
         </button>

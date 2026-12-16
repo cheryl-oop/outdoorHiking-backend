@@ -23,8 +23,8 @@ export const EditSoundwork = () => {
   if (!soundwork) return <p>Loading...</p>;
 
   return (
-    <div className="form-page form-page--grey">
-      <div className="form-page-inner form-page-inner--narrow">
+    <div className="form-page">
+      <div className="form-page-inner">
         <div className="form-page-head">
           <BackButton />
           <h1>Edit soundwork</h1>

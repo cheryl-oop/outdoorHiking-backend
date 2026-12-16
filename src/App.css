@@ -1,9 +1,7 @@
 :root {
   --black: #1e1e1e;
-  --green: #466fcd;
   --red: #e74a3b;
   --bg: #f1f2f7;
-  --card-header: #f8f9fc;
   --border: #e3e6f0;
   --text: #636464;
   --muted: #959596;
@@ -26,10 +24,6 @@ h2,
 h3,
 h4 {
   font-weight: 600;
-}
-
-.dashboard {
-  margin: 2rem;
 }
 
 input,
@@ -57,7 +51,7 @@ header {
   justify-content: space-between;
   gap: 24px;
   height: 72px;
-  padding: 0.5rem 2rem;
+  padding: 0.5rem 1.5rem;
   background: white;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
@@ -99,58 +93,6 @@ header h1 {
   box-shadow: 0 3px 8px rgba(231, 74, 59, 0.4);
 }
 
-/* ---------- card ---------- */
-.content {
-  max-width: 1100px;
-  margin: 24px auto;
-  padding: 0 24px;
-}
-
-.card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-}
-.card-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 20px;
-  background: var(--card-header);
-  border-bottom: 1px solid var(--border);
-}
-.card-header h2 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--black);
-}
-.card-body {
-  padding: 20px;
-}
-
-/* ---------- table ---------- */
-.table-wrap {
-  overflow-x: auto;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 3rem;
-}
-th,
-td {
-  padding: 12px;
-  text-align: left;
-  font-size: 0.9rem;
-  border: 1px solid var(--border);
-  vertical-align: middle;
-}
-th {
-  font-weight: 600;
-}
-
 /* ---------- buttons ---------- */
 .btn {
   display: inline-block;
@@ -188,26 +130,9 @@ th {
   background: var(--black);
   font-size: 1rem;
 }
-.btn-green {
-  background: var(--green);
-  text-transform: uppercase;
-}
 .btn-red {
   background: var(--red);
-  text-transform: uppercase;
 }
-.btn-light {
-  background: white;
-  color: var(--muted);
-  border: 1px solid var(--border);
-}
-.btn-light:hover:not(:disabled) {
-  background: var(--card-header);
-  border-color: #c9cde0;
-  color: var(--black);
-  filter: none;
-}
-
 /* ---------- login ---------- */
 .login-page {
   min-height: 100vh;
@@ -260,19 +185,12 @@ th {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-}
-
-.form-page--grey {
   background: #f3f3f3;
 }
 
 .form-page-inner {
   width: 100%;
   max-width: 900px;
-}
-
-.form-page-inner--narrow {
-  max-width: 500px;
 }
 
 .form-page-head {
@@ -297,70 +215,40 @@ th {
 }
 
 .form-container {
-  display: flex;
-  justify-content: center;
-}
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 500px;
   width: 100%;
 }
-.form label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.85rem;
-  color: #333;
-}
 
-.form label input[type="file"] {
-  width: 100%;
-}
-.soundwork-form button[type="submit"] {
-  padding: 10px;
-  color: white;
-  background: var(--black);
-  border: 0;
-  border-radius: 6px;
-  transition: background-color 0.15s ease;
-}
-.soundwork-form button[type="submit"]:hover:not(:disabled) {
-  background: #333;
-}
+/* ---------- shared form card (soundwork + track) ---------- */
 
-/* ---------- track form ---------- */
-
-.track-form {
+.form-card {
   display: flex;
   flex-direction: column;
   gap: 20px;
   padding: 28px;
   background: white;
   border: 1px solid var(--border);
-  border-radius: 18px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
-.track-form-section {
+.form-section {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.track-form-section + .track-form-section {
+.form-section + .form-section {
   padding-top: 20px;
   border-top: 1px solid var(--border);
 }
 
-.track-form-section h2 {
+.form-section h2 {
   margin: 0;
   font-size: 1.1rem;
   color: #111;
 }
 
-.track-form-section-head {
+.form-section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -368,15 +256,15 @@ th {
 }
 
 .track-count {
-  padding: 2px 10px;
-  border-radius: 999px;
+  padding: 1px 8px;
+  border-radius: 4px;
   background: #f1f2f7;
   font-size: 0.78rem;
   color: #555;
   white-space: nowrap;
 }
 
-.track-form-grid {
+.form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
@@ -399,14 +287,11 @@ th {
 .field textarea {
   width: 100%;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 6px;
   background: white;
   font-size: 0.95rem;
   color: #111;
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease,
-    box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .field input:focus,
@@ -414,8 +299,6 @@ th {
 .field textarea:focus {
   outline: none;
   border-color: #111;
-  background: white;
-  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.1);
 }
 
 .field textarea {
@@ -423,55 +306,96 @@ th {
   resize: vertical;
 }
 
-.track-picked,
-.track-available {
+.field audio {
+  width: 100%;
+}
+
+.track-map-wrap {
+  height: 320px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.track-map-root {
+  width: 100%;
+  height: 100%;
+}
+
+.track-dropzone {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.track-available {
-  max-height: 280px;
+  min-height: 200px;
+  max-height: 340px;
   overflow-y: auto;
-  padding-right: 4px;
+  background: #f8f8f8;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
-.track-picked li,
-.track-available li {
+.track-dropzone.drag-over {
+  border-color: #b8a53a;
+  background: #fbf5cf;
+}
+
+.track-dropzone li {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  background: #f6f6f6;
+  background: white;
   border: 1px solid #e1e1e1;
-  border-radius: 10px;
+  border-radius: 6px;
+  cursor: grab;
 }
 
-.track-picked-order,
-.track-available-number {
+.track-dropzone li:active {
+  cursor: grabbing;
+}
+
+.track-dropzone li.dragging {
+  opacity: 0.4;
+}
+
+.track-dropzone li.drag-over {
+  border-color: #111;
+  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.15);
+}
+
+.track-dropzone li.track-drop-empty {
+  margin: auto;
+  padding: 16px;
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  color: #777;
+  text-align: center;
+  cursor: default;
+}
+
+.track-number {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 26px;
+  min-width: 26px;
   height: 26px;
-  border-radius: 50%;
+  padding: 0 5px;
+  border-radius: 999px;
   background: #111;
   color: white;
   font-size: 0.8rem;
   line-height: 1;
 }
 
-.track-picked-order {
-  background: #f6e97a;
-  color: #111;
-}
-
-.track-picked-title,
-.track-available-title {
+.track-item-title {
   flex: 1;
   min-width: 0;
   font-size: 0.95rem;
@@ -479,23 +403,37 @@ th {
   overflow-wrap: anywhere;
 }
 
-.track-picked li .btn,
-.track-available li .btn {
+.track-end-tag {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.track-start-tag {
+  background: #111;
+  color: white;
+}
+
+.track-finish-tag {
+  background: #f6e97a;
+  color: #111;
+  border: 1px solid #e0cf52;
+}
+
+.track-dropzone .btn {
+  flex-shrink: 0;
   margin-right: 0;
   padding: 4px 12px;
   font-size: 0.78rem;
-  border-radius: 999px;
+  border-radius: 0.4rem;
 }
 
-.track-empty {
+.form-hint {
   margin: 0;
-  padding: 16px;
-  border: 1px dashed #c9c9c9;
-  border-radius: 10px;
-  background: #fafafa;
-  font-size: 0.88rem;
+  font-size: 0.78rem;
   color: #666;
-  text-align: center;
 }
 
 .track-total {
@@ -504,17 +442,17 @@ th {
   color: #444;
 }
 
-.track-form-actions {
-  display: flex;
-  justify-content: flex-end;
+.form-actions {
   padding-top: 4px;
 }
 
-.track-form-actions .btn {
+.form-actions .btn {
+  width: 100%;
   margin-right: 0;
-  padding: 12px 28px;
-  border-radius: 999px;
+  padding: 12px 16px;
+  border-radius: 0.4rem;
   font-size: 1rem;
+  text-align: center;
 }
 
 @media (max-width: 640px) {
@@ -526,14 +464,46 @@ th {
     text-align: left;
     font-size: 1.5rem;
   }
-  .track-form {
+  .form-card {
     padding: 18px;
   }
-  .track-form-grid {
+  .form-grid {
     grid-template-columns: 1fr;
+  }
+  .track-map-wrap {
+    height: 260px;
   }
 }
 
-th {
+/* ---------- map pins ---------- */
+.soundwork-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.soundwork-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #111;
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  font-size: 15px;
   font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.soundwork-pin.selected {
+  background: #f6e97a;
+  color: #111;
+  border: 4px solid #c7c7c7;
+  box-shadow:
+    0 0 0 4px rgba(0, 0, 0, 0.28),
+    0 2px 8px rgba(0, 0, 0, 0.45);
+  font-size: 19px;
 }

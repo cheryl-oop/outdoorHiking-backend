@@ -7,8 +7,8 @@ export const AddSoundwork = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="form-page form-page--grey">
-      <div className="form-page-inner form-page-inner--narrow">
+    <div className="form-page">
+      <div className="form-page-inner">
         <div className="form-page-head">
           <BackButton />
           <h1>Add soundwork</h1>

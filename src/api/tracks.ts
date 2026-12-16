@@ -3,7 +3,6 @@ import { fetchWalkingRoute } from "./routing";
 import type { RouteGeometry, Track } from "../types/Track";
 
 export type TrackInput = Omit<Track, "id" | "created_at" | "route_geometry">;
-export type TrackListItem = Track & { track_soundworks: { count: number }[] };
 export type TrackWithSoundworks = Track & {
   soundworkIds: string[];
   soundworkCount: number;
@@ -44,15 +43,6 @@ function trackSaveError(error: { message: string }): Error {
   return error as Error;
 }
 
-//get all tracks
-export async function getTracks(): Promise<TrackListItem[]> {
-  const { data, error } = await supabase
-    .from("tracks")
-    .select("*, track_soundworks(count)")
-    .order("created_at", { ascending: false });
-  if (error) throw error;
-  return data as TrackListItem[];
-}
 // Get all tracks with their soundwork ids in track order
 export async function getTracksWithSoundworks(): Promise<
   TrackWithSoundworks[]

@@ -28,7 +28,7 @@ export const SoundworkForm = ({ initial, submitLabel, onSubmit }: Props) => {
   return (
     <div className="form-container">
       <form
-        className="form"
+        className="form-card"
         onSubmit={async (e) => {
           e.preventDefault();
           setError("");
@@ -73,72 +73,117 @@ export const SoundworkForm = ({ initial, submitLabel, onSubmit }: Props) => {
           }
         }}
       >
-        <input
-          placeholder="Number of soundwork"
-          type="number"
-          value={sound_number}
-          onChange={(e) => setsound_number(e.target.value)}
-          required
-        />
-        <input
-          placeholder="Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          required
-        />
-        <input
-          placeholder="Artist"
-          value={artist}
-          onChange={(e) => setArtist(e.target.value)}
-        />
-        <label>
-          MP3 file {initial && "(leave empty to keep the current file)"}
-          <input
-            type="file"
-            accept=".mp3,audio/mpeg"
-            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-            required={!initial}
-          />
-        </label>
-        {initial && (
-          <audio controls src={initial.audio_url}>
-            Your browser does not support audio.
-          </audio>
-        )}
+        <section className="form-section">
+          <h2>Soundwork details</h2>
+          <div className="form-grid">
+            <label className="field">
+              <span>Number of soundwork</span>
+              <input
+                type="number"
+                placeholder="e.g. 1"
+                value={sound_number}
+                onChange={(e) => setsound_number(e.target.value)}
+                required
+              />
+            </label>
+            <label className="field">
+              <span>Title</span>
+              <input
+                placeholder="e.g. Birdsong"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+              />
+            </label>
+            <label className="field field--wide">
+              <span>Artist</span>
+              <input
+                placeholder="Optional"
+                value={artist}
+                onChange={(e) => setArtist(e.target.value)}
+              />
+            </label>
+            <label className="field field--wide">
+              <span>Description (optional)</span>
+              <textarea
+                placeholder="Short description of the soundwork"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              />
+            </label>
+          </div>
+        </section>
 
-        <input
-          type="number"
-          step="any"
-          placeholder="Latitude"
-          value={lat}
-          onChange={(e) => setLat(e.target.value)}
-          required
-        />
-        <input
-          type="number"
-          step="any"
-          placeholder="Longitude"
-          value={lng}
-          onChange={(e) => setLng(e.target.value)}
-          required
-        />
-        <input
-          type="number"
-          placeholder="Radius (meters)"
-          value={radius}
-          onChange={(e) => setRadius(e.target.value)}
-          required
-        />
-        <textarea
-          placeholder="Description (optional)"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
+        <section className="form-section">
+          <h2>Audio</h2>
+          <div className="form-grid">
+            <label className="field field--wide">
+              <span>
+                MP3 file{" "}
+                {initial && "(leave empty to keep the current file)"}
+              </span>
+              <input
+                type="file"
+                accept=".mp3,audio/mpeg"
+                onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+                required={!initial}
+              />
+            </label>
+            {initial && (
+              <div className="field field--wide">
+                <span>Current file</span>
+                <audio controls src={initial.audio_url}>
+                  Your browser does not support audio.
+                </audio>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section className="form-section">
+          <h2>Location</h2>
+          <div className="form-grid">
+            <label className="field">
+              <span>Latitude</span>
+              <input
+                type="number"
+                step="any"
+                placeholder="e.g. 51.18174"
+                value={lat}
+                onChange={(e) => setLat(e.target.value)}
+                required
+              />
+            </label>
+            <label className="field">
+              <span>Longitude</span>
+              <input
+                type="number"
+                step="any"
+                placeholder="e.g. 4.40356"
+                value={lng}
+                onChange={(e) => setLng(e.target.value)}
+                required
+              />
+            </label>
+            <label className="field">
+              <span>Radius (meters)</span>
+              <input
+                type="number"
+                placeholder="e.g. 30"
+                value={radius}
+                onChange={(e) => setRadius(e.target.value)}
+                required
+              />
+            </label>
+          </div>
+        </section>
 
         {error && <p className="error">{error}</p>}
-        <button className="btn btn-blue" type="submit" disabled={saving}>
-          {saving ? "Saving..." : submitLabel}
-        </button>
+        <div className="form-actions">
+          <button className="btn btn-blue" type="submit" disabled={saving}>
+            {saving ? "Saving..." : submitLabel}
+          </button>
+        </div>
       </form>
     </div>
   );

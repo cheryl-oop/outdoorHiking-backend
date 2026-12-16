@@ -10,7 +10,7 @@ export const Header = () => {
   }
   return (
     <header>
-      <h1>Dashboard Park Den Brandt</h1>
+      <h1>Dashboard</h1>
       <div className="header-actions">
         <Link className="btn btn-blue" to="/soundworks/add">
           + Add soundwork

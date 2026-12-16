@@ -2,7 +2,8 @@ import { useEffect, useRef } from "react";
 import * as L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { Soundwork } from "../../types/Soundwork";
-import type { RouteGeometry, SelectedTrack } from "../../types/Track";
+import type { SelectedTrack } from "../../types/Track";
+import { createParkMap, routePoints, straightPoints } from "../../utils/map";
 
 type Props = {
   soundworks: Soundwork[];
@@ -11,51 +12,6 @@ type Props = {
   focusTick: number;
   onSelect: (id: string) => void;
 };
-
-// Park Den Brandt, Antwerp (Wilrijk)
-const PARK_CENTER: L.LatLngTuple = [51.18174, 4.40356];
-// Park area with a small margin around it
-const PARK_BOUNDS = L.latLngBounds([51.172, 4.386], [51.192, 4.423]);
-const MIN_ZOOM = 15;
-const MAX_ZOOM = 19;
-
-// Saved walking path as Leaflet points (GeoJSON is [lng, lat])
-function routePoints(geometry: RouteGeometry | null): L.LatLngTuple[] {
-  if (
-    !geometry ||
-    geometry.type !== "LineString" ||
-    !Array.isArray(geometry.coordinates)
-  ) {
-    return [];
-  }
-  const points: L.LatLngTuple[] = [];
-  for (const coord of geometry.coordinates) {
-    if (!Array.isArray(coord) || coord.length < 2) continue;
-    const [lng, lat] = coord;
-    if (
-      typeof lat !== "number" ||
-      typeof lng !== "number" ||
-      !Number.isFinite(lat) ||
-      !Number.isFinite(lng)
-    ) {
-      continue;
-    }
-    points.push([lat, lng]);
-  }
-  return points.length >= 2 ? points : [];
-}
-
-// Straight fallback line through the soundworks when no path is available
-function straightPoints(
-  selectedTrack: SelectedTrack,
-  soundworks: Soundwork[],
-): L.LatLngTuple[] {
-  const byId = new Map(soundworks.map((sw) => [sw.id, sw]));
-  return selectedTrack.soundworkIds
-    .map((id) => byId.get(id))
-    .filter((sw): sw is Soundwork => Boolean(sw))
-    .map((sw) => [sw.lat, sw.lng] as L.LatLngTuple);
-}
 
 export const SoundworkMap = ({
   soundworks,
@@ -79,24 +35,7 @@ export const SoundworkMap = ({
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
-    const map = L.map(containerRef.current, {
-      center: PARK_CENTER,
-      zoom: 16,
-      minZoom: MIN_ZOOM,
-      maxZoom: MAX_ZOOM,
-      maxBounds: PARK_BOUNDS,
-      maxBoundsViscosity: 1.0,
-      zoomControl: false,
-    });
-
-    L.control.zoom({ position: "topright" }).addTo(map);
-
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: MAX_ZOOM,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    }).addTo(map);
-
+    const map = createParkMap(containerRef.current);
     mapRef.current = map;
 
     return () => {
@@ -169,7 +108,9 @@ export const SoundworkMap = ({
     if (selectedTrack) {
       const saved = routePoints(selectedTrack.routeGeometry);
       const points =
-        saved.length >= 2 ? saved : straightPoints(selectedTrack, soundworks);
+        saved.length >= 2
+          ? saved
+          : straightPoints(selectedTrack.soundworkIds, soundworks);
 
       if (points.length === 0) return;
 
