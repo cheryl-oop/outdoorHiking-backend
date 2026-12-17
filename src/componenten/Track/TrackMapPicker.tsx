@@ -4,7 +4,12 @@ import "leaflet/dist/leaflet.css";
 import type { Soundwork } from "../../types/Soundwork";
 import type { RouteGeometry } from "../../types/Track";
 import { fetchWalkingRoute } from "../../api/routing";
-import { createParkMap, routePoints, straightPoints } from "../../utils/map";
+import {
+  createParkMap,
+  moveToSchool,
+  routePoints,
+  straightPoints,
+} from "../../utils/map";
 
 type Props = {
   soundworks: Soundwork[];
@@ -25,6 +30,7 @@ export const TrackMapPicker = ({
     key: string;
     geometry: RouteGeometry | null;
   } | null>(null);
+  const [atSchool, setAtSchool] = useState(false);
 
   useEffect(() => {
     onToggleRef.current = onToggle;
@@ -127,5 +133,24 @@ export const TrackMapPicker = ({
     };
   }, [selectedIds, soundworks, routeState, selectionKey]);
 
-  return <div ref={containerRef} className="track-map-root" />;
+  function handleSchoolClick() {
+    const map = mapRef.current;
+    if (!map) return;
+    const next = !atSchool;
+    setAtSchool(next);
+    moveToSchool(map, next);
+  }
+
+  return (
+    <div className="map-wrap">
+      <div ref={containerRef} className="track-map-root" />
+      <button
+        type="button"
+        className="map-test-btn"
+        onClick={handleSchoolClick}
+      >
+        {atSchool ? "Terug naar park" : "Test: school"}
+      </button>
+    </div>
+  );
 };

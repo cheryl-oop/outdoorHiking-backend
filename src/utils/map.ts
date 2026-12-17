@@ -9,6 +9,22 @@ export const PARK_BOUNDS = L.latLngBounds([51.172, 4.386], [51.192, 4.423]);
 export const MIN_ZOOM = 15;
 export const MAX_ZOOM = 19;
 
+// Test location: Erasmushogeschool Brussel, campus Kaai (Nijverheidskaai 170)
+export const SCHOOL_CENTER: L.LatLngTuple = [50.8411, 4.3238];
+export const SCHOOL_ZOOM = 17;
+
+// Move the map to the school for testing, or back to the park
+export function moveToSchool(map: L.Map, toSchool: boolean) {
+  if (toSchool) {
+    map.options.maxBounds = undefined;
+    map.flyTo(SCHOOL_CENTER, SCHOOL_ZOOM, { duration: 0.6 });
+  } else {
+    map.options.maxBounds = PARK_BOUNDS;
+    map.setMaxBounds(PARK_BOUNDS);
+    map.flyTo(PARK_CENTER, 16, { duration: 0.6 });
+  }
+}
+
 // Map focused on the park, with OpenStreetMap tiles and zoom buttons
 export function createParkMap(
   container: HTMLElement,

@@ -1,9 +1,14 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { Soundwork } from "../../types/Soundwork";
 import type { SelectedTrack } from "../../types/Track";
-import { createParkMap, routePoints, straightPoints } from "../../utils/map";
+import {
+  createParkMap,
+  moveToSchool,
+  routePoints,
+  straightPoints,
+} from "../../utils/map";
 
 type Props = {
   soundworks: Soundwork[];
@@ -26,6 +31,7 @@ export const SoundworkMap = ({
   const lineRef = useRef<L.Polyline | null>(null);
   const fittedRef = useRef(false);
   const onSelectRef = useRef(onSelect);
+  const [atSchool, setAtSchool] = useState(false);
 
   useEffect(() => {
     onSelectRef.current = onSelect;
@@ -151,5 +157,24 @@ export const SoundworkMap = ({
     map.flyTo([sw.lat, sw.lng], 17, { duration: 0.6 });
   }, [selectedId, selectedTrack, focusTick, soundworks]);
 
-  return <div ref={containerRef} className="map-root" />;
+  function handleSchoolClick() {
+    const map = mapRef.current;
+    if (!map) return;
+    const next = !atSchool;
+    setAtSchool(next);
+    moveToSchool(map, next);
+  }
+
+  return (
+    <div className="map-wrap">
+      <div ref={containerRef} className="map-root" />
+      <button
+        type="button"
+        className="map-test-btn"
+        onClick={handleSchoolClick}
+      >
+        {atSchool ? "Terug naar park" : "Test: school"}
+      </button>
+    </div>
+  );
 };
