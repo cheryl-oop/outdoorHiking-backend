@@ -13,7 +13,7 @@ export const Login = () => {
   return (
     <div className="login-page">
       <div className="login">
-        <h1>Admin login</h1>
+        <h1>Inloggen als admin</h1>
         <form
           onSubmit={async (e) => {
             e.preventDefault();
@@ -30,20 +30,20 @@ export const Login = () => {
         >
           <input
             type="email"
-            placeholder="Email"
+            placeholder="E-mail"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
           <input
             type="password"
-            placeholder="Password"
+            placeholder="Wachtwoord"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
           <button type="submit" disabled={loading}>
-            {loading ? "Logging in..." : "Log in"}
+            {loading ? "Bezig met inloggen..." : "Inloggen"}
           </button>
           {error && <p className="error">{error}</p>}
         </form>

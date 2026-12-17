@@ -6,10 +6,10 @@ export const MAX_MB = 20;
 // Validate mp3 files
 export function validateMp3(file: File): string | null {
   if (!file.name.toLowerCase().endsWith(".mp3") || file.type !== "audio/mpeg") {
-    return "Only .mp3 files are allowed.";
+    return "Alleen .mp3-bestanden zijn toegestaan.";
   }
   if (file.size > MAX_MB * 1024 * 1024) {
-    return `File is too large (max ${MAX_MB} MB).`;
+    return `Het bestand is te groot (max ${MAX_MB} MB).`;
   }
   return null;
 }
@@ -24,7 +24,7 @@ export function getAudioDuration(file: File): Promise<number> {
     };
     audio.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error("Could not read the audio file."));
+      reject(new Error("Kan het audiobestand niet lezen."));
     };
   });
 }

@@ -20,18 +20,18 @@ export const EditSoundwork = () => {
   }, [id]);
 
   if (error) return <p className="error">{error}</p>;
-  if (!soundwork) return <p>Loading...</p>;
+  if (!soundwork) return <p>Laden...</p>;
 
   return (
     <div className="form-page">
       <div className="form-page-inner">
         <div className="form-page-head">
           <BackButton />
-          <h1>Edit soundwork</h1>
+          <h1>Geluid bewerken</h1>
         </div>
         <SoundworkForm
           initial={soundwork}
-          submitLabel="Save changes"
+          submitLabel="Wijzigingen opslaan"
           onSubmit={async (values) => {
             await updateSoundwork(soundwork.id, values);
             if (values.audio_url !== soundwork.audio_url) {

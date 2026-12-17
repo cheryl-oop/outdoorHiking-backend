@@ -11,10 +11,10 @@ export const AddSoundwork = () => {
       <div className="form-page-inner">
         <div className="form-page-head">
           <BackButton />
-          <h1>Add soundwork</h1>
+          <h1>Geluid toevoegen</h1>
         </div>
         <SoundworkForm
-          submitLabel="Add soundwork"
+          submitLabel="Geluid toevoegen"
           onSubmit={async (values) => {
             await addSoundwork(values);
             navigate("/");

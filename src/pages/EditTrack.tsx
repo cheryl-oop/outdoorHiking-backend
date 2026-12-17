@@ -27,20 +27,20 @@ export const EditTrack = () => {
   }, [id]);
 
   if (error) return <p className="error">{error}</p>;
-  if (!track || !soundworks) return <p>Loading...</p>;
+  if (!track || !soundworks) return <p>Laden...</p>;
 
   return (
     <div className="form-page">
       <div className="form-page-inner">
         <div className="form-page-head">
           <BackButton />
-          <h1>Edit track</h1>
+          <h1>Wandeling bewerken</h1>
         </div>
         <TrackForm
           initial={track}
           initialSoundworkIds={soundworkIds}
           allSoundworks={soundworks}
-          submitLabel="Save changes"
+          submitLabel="Wijzigingen opslaan"
           onSubmit={async (values, ids) => {
             await updateTrack(track.id, values, ids);
             navigate("/");

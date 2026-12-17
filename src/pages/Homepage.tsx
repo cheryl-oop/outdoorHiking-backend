@@ -42,14 +42,14 @@ export const Homepage = () => {
   }, []);
 
   async function handleDelete(sw: Soundwork) {
-    if (!confirm(`Delete "${sw.title}"?`)) return;
+    if (!confirm(`"${sw.title}" verwijderen?`)) return;
     try {
       await deleteSoundwork(sw.id);
       await deleteAudio(sw.audio_url).catch(() => {});
       setSoundworks((prev) => prev.filter((s) => s.id !== sw.id));
       setSelectedId((prev) => (prev === sw.id ? null : prev));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Delete failed");
+      setError(err instanceof Error ? err.message : "Verwijderen mislukt");
     }
   }
 

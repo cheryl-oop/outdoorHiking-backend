@@ -37,7 +37,7 @@ async function buildRouteGeometry(
 function trackSaveError(error: { message: string }): Error {
   if (error.message.includes("route_geometry")) {
     return new Error(
-      "Missing column tracks.route_geometry in Supabase. Run: alter table tracks add column if not exists route_geometry jsonb;",
+      "Kolom tracks.route_geometry ontbreekt in Supabase. Voer uit: alter table tracks add column if not exists route_geometry jsonb;",
     );
   }
   return error as Error;
@@ -94,7 +94,7 @@ export async function deleteTrack(id: string): Promise<void> {
     .select();
   if (error) throw error;
   if (!data || data.length === 0)
-    throw new Error("Nothing was deleted (check permissions).");
+    throw new Error("Er is niets verwijderd (controleer de rechten).");
 }
 // Soundworks in tracks resetten and replacing with new soundtracks (for add and edit tracks!!!)
 async function setTrackSoundworks(trackId: string, soundworkIds: string[]) {
@@ -131,7 +131,7 @@ export async function updateTrack(
     .select();
   if (error) throw trackSaveError(error);
   if (!data || data.length === 0)
-    throw new Error("Nothing was updated (check permissions).");
+    throw new Error("Er is niets bijgewerkt (controleer de rechten).");
 
   await setTrackSoundworks(id, soundworkIds);
 }

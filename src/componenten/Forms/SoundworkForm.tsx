@@ -67,46 +67,46 @@ export const SoundworkForm = ({ initial, submitLabel, onSubmit }: Props) => {
             // saving failed: don't leave the freshly uploaded file orphaned
             if (uploadedUrl) await deleteAudio(uploadedUrl).catch(() => {});
             setError(
-              err instanceof Error ? err.message : "Something went wrong",
+              err instanceof Error ? err.message : "Er is iets misgegaan",
             );
             setSaving(false);
           }
         }}
       >
         <section className="form-section">
-          <h2>Soundwork details</h2>
+          <h2>Details van het geluid</h2>
           <div className="form-grid">
             <label className="field">
-              <span>Number of soundwork</span>
+              <span>Nummer van het geluid</span>
               <input
                 type="number"
-                placeholder="e.g. 1"
+                placeholder="bijv. 1"
                 value={sound_number}
                 onChange={(e) => setsound_number(e.target.value)}
                 required
               />
             </label>
             <label className="field">
-              <span>Title</span>
+              <span>Titel</span>
               <input
-                placeholder="e.g. Birdsong"
+                placeholder="bijv. Vogelzang"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 required
               />
             </label>
             <label className="field field--wide">
-              <span>Artist</span>
+              <span>Artiest</span>
               <input
-                placeholder="Optional"
+                placeholder="Optioneel"
                 value={artist}
                 onChange={(e) => setArtist(e.target.value)}
               />
             </label>
             <label className="field field--wide">
-              <span>Description (optional)</span>
+              <span>Beschrijving (optioneel)</span>
               <textarea
-                placeholder="Short description of the soundwork"
+                placeholder="Korte beschrijving van het geluid"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
               />
@@ -119,8 +119,8 @@ export const SoundworkForm = ({ initial, submitLabel, onSubmit }: Props) => {
           <div className="form-grid">
             <label className="field field--wide">
               <span>
-                MP3 file{" "}
-                {initial && "(leave empty to keep the current file)"}
+                MP3-bestand{" "}
+                {initial && "(laat leeg om het huidige bestand te houden)"}
               </span>
               <input
                 type="file"
@@ -131,9 +131,9 @@ export const SoundworkForm = ({ initial, submitLabel, onSubmit }: Props) => {
             </label>
             {initial && (
               <div className="field field--wide">
-                <span>Current file</span>
+                <span>Huidig bestand</span>
                 <audio controls src={initial.audio_url}>
-                  Your browser does not support audio.
+                  Je browser ondersteunt geen audio.
                 </audio>
               </div>
             )}
@@ -141,10 +141,10 @@ export const SoundworkForm = ({ initial, submitLabel, onSubmit }: Props) => {
         </section>
 
         <section className="form-section">
-          <h2>Location</h2>
+          <h2>Locatie</h2>
           <div className="form-grid">
             <label className="field">
-              <span>Latitude</span>
+              <span>Breedtegraad</span>
               <input
                 type="number"
                 step="any"
@@ -155,7 +155,7 @@ export const SoundworkForm = ({ initial, submitLabel, onSubmit }: Props) => {
               />
             </label>
             <label className="field">
-              <span>Longitude</span>
+              <span>Lengtegraad</span>
               <input
                 type="number"
                 step="any"
@@ -166,10 +166,10 @@ export const SoundworkForm = ({ initial, submitLabel, onSubmit }: Props) => {
               />
             </label>
             <label className="field">
-              <span>Radius (meters)</span>
+              <span>Straal (meter)</span>
               <input
                 type="number"
-                placeholder="e.g. 30"
+                placeholder="bijv. 30"
                 value={radius}
                 onChange={(e) => setRadius(e.target.value)}
                 required
@@ -181,7 +181,7 @@ export const SoundworkForm = ({ initial, submitLabel, onSubmit }: Props) => {
         {error && <p className="error">{error}</p>}
         <div className="form-actions">
           <button className="btn btn-blue" type="submit" disabled={saving}>
-            {saving ? "Saving..." : submitLabel}
+            {saving ? "Opslaan..." : submitLabel}
           </button>
         </div>
       </form>

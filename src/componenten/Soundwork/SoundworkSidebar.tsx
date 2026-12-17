@@ -87,12 +87,12 @@ export const SoundworkSidebar = ({
   return (
     <aside className="sidebar">
       <div className="sidebar-head">
-        <h2>Soundworks</h2>
+        <h2>Geluiden</h2>
       </div>
 
       {error && <p className="error">{error}</p>}
-      {loading && <p>Loading...</p>}
-      {!loading && soundworks.length === 0 && <p>No soundworks yet.</p>}
+      {loading && <p>Laden...</p>}
+      {!loading && soundworks.length === 0 && <p>Nog geen geluiden.</p>}
 
       {soundworks.length > 0 && (
         <div className="sw-list">
@@ -133,7 +133,7 @@ export const SoundworkSidebar = ({
                 </div>
                 {sw.artist && <p className="sw-artist">{sw.artist}</p>}
                 <p className="sw-location">
-                  Location: {sw.lat.toFixed(4)}, {sw.lng.toFixed(4)}
+                  Locatie: {sw.lat.toFixed(4)}, {sw.lng.toFixed(4)}
                 </p>
                 {selected && (
                   <div className="sw-actions">
@@ -142,7 +142,7 @@ export const SoundworkSidebar = ({
                       to={`/soundworks/${sw.id}/edit`}
                       onClick={(e) => e.stopPropagation()}
                     >
-                      Edit
+                      Bewerken
                     </Link>
                     <button
                       className="btn btn-red"
@@ -151,7 +151,7 @@ export const SoundworkSidebar = ({
                         onDelete(sw);
                       }}
                     >
-                      Delete
+                      Verwijderen
                     </button>
                   </div>
                 )}
@@ -164,7 +164,7 @@ export const SoundworkSidebar = ({
               className="see-all"
               onClick={() => setShowAll((v) => !v)}
             >
-              {showAll ? "Show less" : "See all"}
+              {showAll ? "Minder tonen" : "Alles tonen"}
             </button>
           )}
         </div>

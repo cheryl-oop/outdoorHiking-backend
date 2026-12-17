@@ -33,7 +33,7 @@ export async function deleteSoundwork(id: string): Promise<void> {
     .eq("id", id)
     .select();
   if (error) throw error;
-  if (!data) throw new Error("Nothing was deleted");
+  if (!data) throw new Error("Er is niets verwijderd.");
 }
 // Updates Soundwork (will need a form)
 export async function updateSoundwork(
@@ -47,7 +47,7 @@ export async function updateSoundwork(
     .select();
   if (error) throw error;
   if (!data || data.length === 0)
-    throw new Error("Nothing was updated (check permissions).");
+    throw new Error("Er is niets bijgewerkt (controleer de rechten).");
   return data[0] as Soundwork;
 }
 // Add Soundwork (will need a form)

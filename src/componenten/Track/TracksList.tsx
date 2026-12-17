@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getTracksWithSoundworks, deleteTrack } from "../../api/tracks";
 import type { TrackWithSoundworks } from "../../api/tracks";
-import type { SelectedTrack } from "../../types/Track";
+import type { SelectedTrack, Track } from "../../types/Track";
 
 type Props = {
   selectedTrackId: string | null;
@@ -11,6 +11,12 @@ type Props = {
 };
 
 const PREVIEW_COUNT = 3;
+
+const DISTANCE_LABELS: Record<Track["distance"], string> = {
+  short: "Kort",
+  medium: "Gemiddeld",
+  long: "Lang",
+};
 
 const ClockIcon = () => (
   <svg
@@ -45,13 +51,13 @@ export default function TracksList({
   }, []);
 
   async function handleDelete(track: TrackWithSoundworks) {
-    if (!confirm(`Delete "${track.name}"?`)) return;
+    if (!confirm(`"${track.name}" verwijderen?`)) return;
     try {
       await deleteTrack(track.id);
       setTracks((prev) => prev.filter((t) => t.id !== track.id));
       onDeleteTrack(track.id);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Delete failed");
+      setError(err instanceof Error ? err.message : "Verwijderen mislukt");
     }
   }
 
@@ -68,12 +74,12 @@ export default function TracksList({
   return (
     <section className="sidebar-tracks">
       <div className="sidebar-head">
-        <h2>Tracks</h2>
+        <h2>Wandelingen</h2>
       </div>
 
       {error && <p className="error">{error}</p>}
-      {loading && <p>Loading...</p>}
-      {!loading && tracks.length === 0 && <p>No tracks yet.</p>}
+      {loading && <p>Laden...</p>}
+      {!loading && tracks.length === 0 && <p>Nog geen wandelingen.</p>}
 
       {tracks.length > 0 && (
         <div className="sw-list">
@@ -102,7 +108,9 @@ export default function TracksList({
                       <ClockIcon />
                       {t.duration_min} min
                     </span>
-                    <span className="sw-meta sw-distance">{t.distance}</span>
+                    <span className="sw-meta sw-distance">
+                      {DISTANCE_LABELS[t.distance]}
+                    </span>
                   </div>
                 </div>
                 {t.description && (
@@ -110,7 +118,7 @@ export default function TracksList({
                 )}
                 <div className="track-card-bottom">
                   <p className="sw-location">
-                    Soundworks: {t.soundworkCount}
+                    Geluiden: {t.soundworkCount}
                   </p>
                   {selected && (
                     <div className="sw-actions">
@@ -119,7 +127,7 @@ export default function TracksList({
                         to={`/tracks/${t.id}/edit`}
                         onClick={(e) => e.stopPropagation()}
                       >
-                        Edit
+                        Bewerken
                       </Link>
                       <button
                         className="btn btn-red"
@@ -128,7 +136,7 @@ export default function TracksList({
                           handleDelete(t);
                         }}
                       >
-                        Delete
+                        Verwijderen
                       </button>
                     </div>
                   )}
@@ -142,7 +150,7 @@ export default function TracksList({
               className="see-all"
               onClick={() => setShowAll((v) => !v)}
             >
-              {showAll ? "Show less" : "See all"}
+              {showAll ? "Minder tonen" : "Alles tonen"}
             </button>
           )}
         </div>

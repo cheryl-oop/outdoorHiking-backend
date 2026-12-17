@@ -92,7 +92,7 @@ export const TrackForm = ({
           );
         } catch (err) {
           setError(
-            err instanceof Error ? err.message : "Something went wrong",
+            err instanceof Error ? err.message : "Er is iets misgegaan",
           );
           setSaving(false);
         }
@@ -107,15 +107,15 @@ export const TrackForm = ({
           />
         </div>
         <p className="form-hint">
-          Click a pin to add it to the track. Click more than one pin to see
-          the walking path.
+          Klik op een pin om die aan de wandeling toe te voegen. Klik op meer dan
+          één pin om het wandelpad te zien.
         </p>
       </section>
 
       <section className="form-section">
         <div className="form-section-head">
-          <h2>Soundworks in this track</h2>
-          <span className="track-count">{selectedIds.length} selected</span>
+          <h2>Geluiden in deze wandeling</h2>
+          <span className="track-count">{selectedIds.length} geselecteerd</span>
         </div>
         <ol
           className={`track-dropzone${
@@ -133,7 +133,7 @@ export const TrackForm = ({
         >
           {selectedIds.length === 0 ? (
             <li className="track-drop-empty">
-              No soundworks yet. Click a pin on the map to add it.
+              Nog geen geluiden. Klik op een pin op de kaart om er een toe te voegen.
             </li>
           ) : (
             selectedIds.map((id, index) => {
@@ -173,7 +173,7 @@ export const TrackForm = ({
                     {sw?.sound_number ?? "?"}
                   </span>
                   <span className="track-item-title">
-                    {sw?.title ?? "Unknown soundwork"}
+                    {sw?.title ?? "Onbekend geluid"}
                   </span>
                   {isFirst && (
                     <span className="track-end-tag track-start-tag">
@@ -182,7 +182,7 @@ export const TrackForm = ({
                   )}
                   {isLast && (
                     <span className="track-end-tag track-finish-tag">
-                      End
+                      Einde
                     </span>
                   )}
                   <button
@@ -190,7 +190,7 @@ export const TrackForm = ({
                     type="button"
                     onClick={() => toggleSoundwork(id)}
                   >
-                    Remove
+                    Verwijderen
                   </button>
                 </li>
               );
@@ -198,29 +198,29 @@ export const TrackForm = ({
           )}
         </ol>
         <p className="form-hint">
-          Drag to change the order. Click a yellow pin on the map to remove it.
+          Sleep om de volgorde te wijzigen. Klik op een gele pin op de kaart om die te verwijderen.
         </p>
         {selectedIds.length > 0 && (
           <p className="track-total">
-            Total audio: {Math.round(totalAudioSeconds / 60)} min
+            Totale audio: {Math.round(totalAudioSeconds / 60)} min
           </p>
         )}
       </section>
 
       <section className="form-section">
-        <h2>Track details</h2>
+        <h2>Wandeldetails</h2>
         <div className="form-grid">
           <label className="field field--wide">
-            <span>Name</span>
+            <span>Naam</span>
             <input
-              placeholder="e.g. Park loop"
+              placeholder="bijv. Rondje park"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
             />
           </label>
           <label className="field">
-            <span>Duration (minutes)</span>
+            <span>Duur (minuten)</span>
             <input
               type="number"
               min="0"
@@ -231,20 +231,20 @@ export const TrackForm = ({
             />
           </label>
           <label className="field">
-            <span>Distance</span>
+            <span>Afstand</span>
             <select
               value={distance}
               onChange={(e) => setDistance(e.target.value as Track["distance"])}
             >
-              <option value="short">Short</option>
-              <option value="medium">Medium</option>
-              <option value="long">Long</option>
+              <option value="short">Kort</option>
+              <option value="medium">Gemiddeld</option>
+              <option value="long">Lang</option>
             </select>
           </label>
           <label className="field field--wide">
             <span>Description (optional)</span>
             <textarea
-              placeholder="Short description of the track"
+              placeholder="Korte beschrijving van de wandeling"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
@@ -255,7 +255,7 @@ export const TrackForm = ({
       {error && <p className="error">{error}</p>}
       <div className="form-actions">
         <button className="btn btn-blue" type="submit" disabled={saving}>
-          {saving ? "Saving..." : submitLabel}
+          {saving ? "Opslaan..." : submitLabel}
         </button>
       </div>
     </form>

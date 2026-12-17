@@ -13,13 +13,13 @@ export const Header = () => {
       <h1>Dashboard</h1>
       <div className="header-actions">
         <Link className="btn btn-blue" to="/soundworks/add">
-          + Add soundwork
+          + Geluid toevoegen
         </Link>
         <Link className="btn btn-blue" to="/tracks/new">
-          + Add track
+          + Wandeling toevoegen
         </Link>
         <Link className="logout" to="/login" onClick={logout}>
-          Log out
+          Uitloggen
         </Link>
       </div>
     </header>

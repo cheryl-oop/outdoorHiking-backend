@@ -18,18 +18,18 @@ export const AddTrack = () => {
   }, []);
 
   if (error) return <p className="error">{error}</p>;
-  if (!soundworks) return <p>Loading...</p>;
+  if (!soundworks) return <p>Laden...</p>;
 
   return (
     <div className="form-page">
       <div className="form-page-inner">
         <div className="form-page-head">
           <BackButton />
-          <h1>Add track</h1>
+          <h1>Wandeling toevoegen</h1>
         </div>
         <TrackForm
           allSoundworks={soundworks}
-          submitLabel="Add track"
+          submitLabel="Wandeling toevoegen"
           onSubmit={async (values, soundworkIds) => {
             await addTrack(values, soundworkIds);
             navigate("/");
